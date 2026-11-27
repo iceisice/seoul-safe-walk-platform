@@ -196,6 +196,25 @@ public class LightingController {
         catch (Exception e) { return "<h2>지도를 불러올 수 없습니다.</h2>"; }
     }
 
+    @GetMapping(value = "/info", produces = "text/html; charset=utf-8")
+    @ResponseBody
+    public String getInfo() {
+        return "<!DOCTYPE html><html lang=\"ko\"><head><meta charset=\"UTF-8\"><title>플랫폼 안내</title>" +
+               "<style>body{font-family:'Malgun Gothic',sans-serif;background:#f1f3f5;padding:40px;}" +
+               ".card{max-width:800px;margin:0 auto;background:white;padding:35px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.08);}" +
+               "h1{color:#2d3436;border-bottom:3px solid #27ae60;padding-bottom:12px;}h3{color:#0984e3;margin-top:25px;}" +
+               "p,li{line-height:1.7;color:#444;}.back{display:inline-block;margin-top:25px;padding:10px 20px;background:#2d3436;color:white;text-decoration:none;border-radius:8px;}</style></head>" +
+               "<body><div class='card'><h1>🛡️ 서울시 치안 인프라 통합 분석 & AI 안심 내비게이션 안내</h1>" +
+               "<h3>1. 통합 안전 지수 (Safety Score) 산출 공식</h3>" +
+               "<p><strong>통합 안전 지수 = (보안등 밀도 × 0.6) + (CCTV 밀도 × 0.4)</strong><br>야간 보행 시 시야 확보에 직접적인 영향을 미치는 보안등에 60%, 범죄 억제 및 사후 대응을 위한 CCTV에 40%의 가중치를 부여하여 자치구별 안전 수준을 정량화했습니다.</p>" +
+               "<h3>2. AI 안심 경로 탐색 알고리즘</h3>" +
+               "<p>서울시 보행자 도로망(OSMnx)에 보안등·CCTV 공간 좌표(GeoPandas)를 매핑한 뒤, 물리적 거리에 조도·치안 가중치를 결합한 다익스트라(Dijkstra) 알고리즘으로 야간 최적 안전 경로를 도출합니다.</p>" +
+               "<h3>3. 활용 공공데이터 출처</h3>" +
+               "<ul><li>서울시 보안등 위치 및 설치 현황 데이터 (좌표계 변환 및 도로망 엣지 정합성 보정 적용)</li>" +
+               "<li>서울시 자치구별 연도별 CCTV 설치 현황 데이터</li></ul>" +
+               "<a href='/' class='back'>← 대시보드로 돌아가기</a></div></body></html>";
+    }
+
     @GetMapping("/api/lighting/stats") @ResponseBody
     public List<Map<String, Object>> getDistrictStats() { return convertToMapList(lightingRepository.countByDistrict(), "district", "count"); }
     @GetMapping("/api/lighting/cctv-count") @ResponseBody
