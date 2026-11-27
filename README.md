@@ -1,4 +1,3 @@
-@"
 # 🌙 서울시 통합 안전 지수 시각화 대시보드 및 지능형 안심귀갓길 시스템
 
 서울시 공공 공간정보(보안등, CCTV, 인구통계)와 OpenStreetMap(OSMnx) 도보 도로망 데이터를 결합하여, 자치구별 치안 인프라 현황을 분석하고 야간 보행자에게 밝고 안전한 귀가 경로를 추천하는 GIS 기반 웹 플랫폼입니다.
@@ -42,6 +41,9 @@
 
 ## 🚀 실행 방법
 
-1. `lighting` 디렉토리에서 Spring Boot 애플리케이션(`LightingApplication.java`) 실행 (기본 포트: `8086`)
-2. 브라우저에서 `http://localhost:8086` 접속
-"@ | Out-File -FilePath README.md -Encoding utf8
+> **※ 대용량 공간 데이터 안내:** GitHub 용량 정책(100MB 제한)에 따라 전처리된 도로망 그래프(`*.graphml`, `*.pickle`, 각 90~250MB) 및 원본 공간 데이터는 저장소에서 제외되었습니다.
+
+1. **도로망 가중치 네트워크 생성:** 원본 보안등 데이터 준비 후 `preprocess_lighting.py` → `process_lighting.py` → `final_hammer_weights.py` 순으로 실행하여 `seoul_safe_network.pickle` 생성
+2. **경로 설정:** `LightingController.java` 내 Python 스크립트 및 HTML 시각화 파일 경로를 로컬 환경에 맞게 지정
+3. **서버 실행:** `lighting` 디렉토리에서 Spring Boot 애플리케이션(`LightingApplication.java`) 실행 (기본 포트: `8086`)
+4. **웹 접속:** 브라우저에서 `http://localhost:8086` 접속
